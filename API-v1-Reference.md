@@ -117,9 +117,12 @@ Failure (Response Code: `5xx Internal Server Error`, `404 Not Found`)
 
 Format type: `json` (if no format type is defined, `json` is the default)
 > **Returns**: A JSON object with a `data` attribute and optionally, an `err` attribute.
+
 > This format will output objects in regular JSON in a JSON Array on the `data` attribute, similar to the output of the GET request on `/bins/binId`, except it outputs all the binIds requested. If some binIds fail to parse, the response object will contain an `err` attribute, which is an array of all binIds that were not found/caused errors.
 
 Format type: `mongoexport`
+> **Returns**: A JSON Array in MongoDB strict mode of all the binIds successfully retrieved.
+
 > This format uses `mongoexport` internally and pipes the output data directly into the response. As such, it uses `mongodb`'s [strict mode](https://docs.mongodb.com/manual/reference/mongodb-extended-json/) to preserve type information. While a regular JSON parser will be able to parse this output format, it will result in weird field names (i.e. `{ "$binary": "<bindata>", "$date": "ISODate()" }`) that are only meant for the JSON parser in `mongoimport` or the mongo shell to understand. However, because this achieves better data parity than regular JSON, and has a chance of maintaining parity in Mongo ObjectIDs, this is the preferred format when exporting data that is meant to be imported into another Mongo database.
 
 Example request: `POST /export?format=json`

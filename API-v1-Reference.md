@@ -115,9 +115,7 @@ Failure (Response Code: `5xx Internal Server Error`, `404 Not Found`)
 
 `POST`-ing to this endpoint with a JSON array of `binId`s in the body of the post will return: 
 
-- `format=json`:a JSON object with a JSON array of the data requested on the `data` attribute, or a. Sort order of the objects is **not** guaranteed. The structure of the objects in the JSON Array is dependent on the `export` format passed as a query. If no `format` is defined, the endpoint defaults to `json`.
-
-Format type: `json`
+Format type: `json` (if no format type is defined, `json` is the default)
 > **Returns**: A JSON object with a `data` attribute and optionally, an `err` attribute.
 > This format will output objects in regular JSON in a JSON Array on the `data` attribute, similar to the output of the GET request on `/bins/binId`, except it outputs all the binIds requested. If some binIds fail to parse, the response object will contain an `err` attribute, which is an array of all binIds that were not found/caused errors.
 
